@@ -440,7 +440,20 @@
       <p class="lede">Choose member type: HR Firm or Individual. 1 minute.
         <span class="zh" lang="zh-Hant">選擇會員類型：HR 公司或個人。一分鐘完成。</span></p>
       <div class="signup-grid">
-    <form class="form-card" id="reg-form" novalidate>
+    <form class="form-card" id="reg-form" novalidate
+      action="https://formsubmit.co/jobbiecsp@gmail.com" method="POST">
+      <!-- Registration email flow: admin gets an approval email (Reply-To = applicant);
+           applicant gets an automatic confirmation via _autoresponse.
+           First submission sends a one-time activation email to the admin. -->
+      <input type="hidden" name="_subject" id="fs-subject" value="TechupHR.asia registration — approval needed">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_replyto" id="fs-replyto" value="">
+      <input type="hidden" name="_autoresponse" value="Thank you for registering with TechupHR.asia. Your submission was received successfully and is now waiting for admin approval. We will email you once approved. 感謝你登記 TechupHR.asia，我們已成功收到你的申請，現正等候管理員審批，獲批後會再以電郵通知你。">
+      <input type="hidden" name="_next" value="https://techuphr.github.io/?registered=pending#signup">
+      <input type="hidden" name="name" id="fs-name" value="">
+      <input type="hidden" name="email" id="fs-email" value="">
+      <input type="hidden" name="member_type" id="fs-type" value="">
+      <input type="hidden" name="message" id="fs-message" value="">
       <div class="path-tabs" role="group" aria-label="Member type 會員類型">
         <button type="button" class="path-tab" id="tab-hr" aria-pressed="true">HR Firm<span class="zh" lang="zh-Hant">HR 公司</span></button>
         <button type="button" class="path-tab" id="tab-applicant" aria-pressed="false">Individual<span class="zh" lang="zh-Hant">個人</span></button>
@@ -489,12 +502,12 @@
       </div>
 
       <div class="form-actions">
-        <button type="submit" class="btn btn-primary">Register · Send by email<span class="zh" lang="zh-Hant">註冊 · 以電郵發送</span></button>
+        <button type="submit" class="btn btn-primary">Register · Submit for approval<span class="zh" lang="zh-Hant">註冊 · 提交審批</span></button>
         <button type="button" class="btn btn-ghost" id="copy-btn">Copy details<span class="zh" lang="zh-Hant">複製資料</span></button>
       </div>
       <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
-      <p class="privacy">Register to unlock pages 2–3. Sent only when you press send in your email app.<br>
-        <span lang="zh-Hant">註冊後解鎖第 2–3 頁。只會在你按「發送」後傳送。</span></p>
+      <p class="privacy">Submit to request approval. You will receive a confirmation email, and pages 2–3 unlock after admin approval.<br>
+        <span lang="zh-Hant">提交後你會收到確認電郵，管理員審批後即可解鎖第 2–3 頁。</span></p>
     </form>
         <form class="signin-card" id="signin-form" novalidate>
           <h3>Already registered?</h3>
@@ -774,7 +787,7 @@
         "Work email 工作電郵: " + email];
       if (val("hr-needs")) lines.push("", "Hiring needs 招聘需要:", val("hr-needs"));
       return { subject: "TechupHR.asia registration — HR Firm: " + company,
-               body: lines.join("\n"), label: email, type: "hr" };
+               body: lines.join("\n"), label: email, type: "hr", name: name };
     }
     var fullName = val("ap-name"), apEmail = val("ap-email"), role = val("ap-role");
     if (!fullName || !apEmail || !role)
@@ -788,21 +801,31 @@
     if (val("ap-github")) apLines.push("GitHub: https://github.com/" + val("ap-github").replace(/^@/, ""));
     if (val("ap-message")) apLines.push("", "Skills & learning goals 技能及學習目標:", val("ap-message"));
     return { subject: "TechupHR.asia registration — Individual: " + fullName,
-             body: apLines.join("\n"), label: apEmail, type: "individual" };
+             body: apLines.join("\n"), label: apEmail, type: "individual", name: fullName };
   }
 
   form.addEventListener("submit", function(e){
-    e.preventDefault();
     var data = collect();
-    if (data.error){ showStatus(data.error, true); return; }
-    var link = document.createElement("a");
-    link.href = "mailto:" + CONTACT_EMAIL +
-      "?subject=" + encodeURIComponent(data.subject) +
-      "&body=" + encodeURIComponent(data.body);
-    document.body.appendChild(link); link.click(); document.body.removeChild(link);
-    showStatus("Registered ✓ Press send in your email app. Pages 2–3 unlocked. 已註冊，請在電郵程式按「發送」。第 2–3 頁已解鎖。", false);
-    unlock(data.label, data.type); /* registration submitted -> member access */
+    if (data.error){ e.preventDefault(); showStatus(data.error, true); return; }
+    /* Fill hidden fields, then let the form POST to FormSubmit:
+       admin receives an approval email, applicant receives a confirmation email.
+       No unlock yet — the applicant waits for admin approval. */
+    document.getElementById("fs-subject").value =
+      data.subject + " — approval needed 需要審批";
+    document.getElementById("fs-replyto").value = data.label;
+    document.getElementById("fs-name").value = data.name;
+    document.getElementById("fs-email").value = data.label;
+    document.getElementById("fs-type").value = data.type;
+    document.getElementById("fs-message").value =
+      data.body + "\n\nAdmin: reply to this email to approve the applicant. 管理員：回覆此電郵以批准申請人。";
+    showStatus("Submitting… 正在提交…", false);
   });
+
+  /* After FormSubmit redirects back, confirm submission is pending approval */
+  if (new URLSearchParams(location.search).get("registered") === "pending"){
+    showStatus("Submitted ✓ Confirmation email sent to you. Please wait for admin approval. 已成功提交，確認電郵已發送給你，請等候管理員審批。", false);
+    scrollToId("signup");
+  }
 
   document.getElementById("copy-btn").addEventListener("click", function(){
     var data = collect();
