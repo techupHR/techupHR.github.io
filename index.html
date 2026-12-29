@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="en-HK">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="TechupHR.asia (Subsidiary of Aimpro Enterprise Ltd) — AI-era HR matching + CV coaching community for applicants and HR companies. Career Path Evolving — Get Bigger and Stronger Here. 職涯進化 — 在這裡變得更強大。" />
+<link rel="icon" href="data:," />
+<title>TechupHR.asia — Career Path Evolving | 職涯進化</title>
+<!--
+  TechupHR.asia — 3 pages in one self-contained file:
+  1 Home (public, with sign up / sign in) / 2 GitHub CV + 3 Member (locked until registered or sign-in approved).
+  No external dependencies. Ready to commit as index.html to GitHub Pages.
+  Golden orange palette: deep amber-to-gold hero, golden CTAs, warm cream, navy ink, teal accent only.
+  System sans only (no external fonts) — self-contained for GitHub Pages.
+-->
+<style>
+  :root{
+    --bg:#fff7e8; --surface:#fffdf7; --surface-2:#ffeeda;
+    --ink:#0a2540; --muted:#5a4a3a; --line:#f0d9b5;
+    --teal:#00a88f; --teal-dark:#00705f; --teal-soft:#ccf5ec;
+    --coral:#dc2626;
+    --amber:#ffb020; --amber-hover:#ff9d00; --amber-dark:#92400e; --amber-soft:#fff0d1;
+    --navy:#0a2540; --on-navy:#ffffff; --on-navy-muted:#ffeeda;
+    --code-bg:#0b2447; --code-ink:#ffeeda;
+    --grad-hero:linear-gradient(118deg,#7c2d12 0%,#9a3412 30%,#c2410c 58%,#ea580c 82%,#f59e0b 100%);
+    --grad-cta:linear-gradient(92deg,#f97316 0%,#ff9e00 55%,#ffb020 100%);
+    --grad-cta-hover:linear-gradient(92deg,#ff8a00 0%,#ffb020 55%,#ffd166 100%);
+    --grad-brand:linear-gradient(92deg,#b45309,#ea580c 58%,#d97706);
+    --grad-bar:linear-gradient(90deg,#00a88f 0 6%,#ffb020 6%,#f97316 38%,#ea580c 66%,#c2410c 88%,#ffd166);
+    --step1-bg:#ccf5ec; --step1:#00705f; --step1-badge:#00917e;
+    --step2-bg:#fef3c7; --step2:#92400e; --step2-badge:#b45309;
+    --step3-bg:#ffedd5; --step3:#c2410c; --step3-badge:#c2410c;
+    --step4-bg:#fed7aa; --step4:#9a3412; --step4-badge:#9a3412;
+    --step5-bg:#e3ecf7; --step5:#0a2540; --step5-badge:#0a2540;
+    --shadow:0 16px 40px rgba(194,65,12,.16); --radius:20px;
+    --font:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",
+      "Helvetica Neue",Helvetica,Arial,"PingFang TC","PingFang HK","PingFang SC",
+      "Microsoft JhengHei","Microsoft YaHei","Noto Sans TC","Noto Sans HK",sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#1c1106; --surface:#2b1a0c; --surface-2:#3d2510;
+      --ink:#fff7e8; --muted:#e8cfae; --line:#5a3a1c;
+      --teal:#2ee6c8; --teal-dark:#5ff2d0; --teal-soft:#0d3d3a;
+      --amber-hover:#ffb63e; --amber-dark:#ffc95c; --amber-soft:#453310;
+      --code-bg:#140b04;
+      --step1-bg:#0d3d3a; --step1:#5ff2d0;
+      --step2-bg:#453310; --step2:#ffd166;
+      --step3-bg:#4d2417; --step3:#ffb59d;
+      --step4-bg:#572a12; --step4:#ffcf99;
+      --step5-bg:#14365a; --step5:#bcd2e6;
+      --shadow:0 16px 40px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  body{margin:0;color:var(--ink);font-family:var(--font);
+    background:linear-gradient(180deg,#ffeeda 0,var(--bg) 460px) var(--bg);
+    font-size:17px;line-height:1.6;letter-spacing:-.005em;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  body::before{content:"";position:fixed;inset:0 0 auto 0;height:5px;z-index:40;background:var(--grad-bar)}
+  @media (prefers-color-scheme:dark){body{background:linear-gradient(180deg,#2b1708 0,var(--bg) 460px) var(--bg)}
+    :root{--grad-brand:linear-gradient(92deg,#ffb020,#ff8a00 58%,#ffd166)}}
+  :lang(zh-Hant){letter-spacing:.015em}
+  a{color:var(--teal-dark)}
+  .wrap{width:min(1040px,100% - 40px);margin-inline:auto}
+  @media (max-width:560px){.wrap{width:calc(100% - 32px)}}
+  .zh{font-weight:500}
+  [hidden]{display:none!important}
+  code{font-family:var(--mono);font-size:.92em}
+
+  /* Header + 3-page nav */
+  header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+  .header-in{display:flex;align-items:center;gap:18px;padding:10px 0}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);min-height:44px}
+  .brand-logo{width:44px;height:44px;flex:none;display:block}
+  .brand-text{line-height:1.2}
+  .brand-name{font-weight:850;font-size:20px;letter-spacing:-.035em}
+  .brand-name em{font-style:normal;color:#c2410c;
+    background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent}
+  .brand-sub{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.01em}
+  nav{margin-left:auto;display:flex;gap:6px;background:var(--surface-2);padding:5px;border-radius:999px}
+  nav button{
+    border:0;background:transparent;cursor:pointer;font:inherit;color:var(--muted);
+    font-weight:750;font-size:15px;letter-spacing:-.01em;line-height:1.25;min-height:46px;padding:6px 18px;border-radius:999px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .15s ease;
+  }
+  nav button .zh{font-size:12px;font-weight:600;opacity:.85}
+  nav button .nav-sub{max-width:210px;text-align:center;line-height:1.35}
+  nav button:hover{color:var(--ink)}
+  nav button[aria-current="page"]{background:linear-gradient(92deg,#b45309,#ea580c);color:#fff;box-shadow:0 6px 16px rgba(234,88,12,.35)}
+  @media (max-width:640px){
+    .header-in{flex-wrap:wrap;gap:8px 12px;padding:10px 0 12px}
+    .brand-logo{width:36px;height:36px}
+    .brand-name{font-size:16.5px}
+    .brand-sub{font-size:10px}
+    nav{margin-left:0;width:100%}
+    nav button{flex:1;padding:6px 6px}
+    nav button.locked .nav-sub{display:none} /* full lock note stays in hero on page 1 */
+  }
+
+  .btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    min-height:54px;padding:10px 26px;border-radius:999px;font-weight:800;font-size:16.5px;letter-spacing:-.01em;line-height:1.3;
+    text-decoration:none;cursor:pointer;text-align:center;border:1.5px solid transparent;
+    font-family:var(--font);transition:background .15s ease}
+  .btn .zh{font-size:13px;font-weight:600;opacity:.85}
+  .btn-main{display:inline-flex;align-items:center;gap:9px}
+  .btn-main svg{width:20px;height:20px;flex:none}
+  .btn-primary{background:var(--grad-cta);color:#2a1400;border-color:rgba(255,255,255,.65);box-shadow:0 10px 24px rgba(234,88,12,.38)}
+  .btn-primary:hover{background:var(--grad-cta-hover)}
+  .btn-ghost{background:var(--surface);border-color:#c2410c;color:#b45309}
+  .btn-ghost:hover{background:var(--surface-2)}
+  @media (prefers-color-scheme:dark){.btn-ghost{color:#ffb63e;border-color:#d97706}}
+  .btn-on-navy{background:#fff;border-color:#fff;color:#9a3412;box-shadow:0 10px 24px rgba(0,0,0,.22)}
+  .btn-on-navy:hover{background:#fff3e0}
+
+  main{padding:30px 0 10px}
+  .page:focus{outline:none}
+  h2{font-size:clamp(30px,4.4vw,42px);line-height:1.08;letter-spacing:-.035em;margin:0;font-weight:850}
+  .h2-zh{font-size:clamp(20px,2.8vw,26px);font-weight:800;letter-spacing:.02em;color:var(--amber-dark);margin:4px 0 10px;
+    background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .lede{color:var(--muted);font-size:18px;font-weight:550;margin:0 0 24px;max-width:60ch}
+  .lede .zh{display:block;font-size:15.5px}
+  .page-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  @media (max-width:560px){.page-ctas .btn{flex:1 1 100%}}
+
+  /* Page 1 — Home */
+  .hero-panel{color:var(--on-navy);border-radius:28px;
+    background:
+      radial-gradient(560px 300px at 92% -10%,rgba(255,209,102,.55),transparent 62%),
+      radial-gradient(480px 320px at -8% 112%,rgba(124,45,18,.5),transparent 62%),
+      var(--grad-hero);
+    box-shadow:0 24px 54px rgba(194,65,12,.35);
+    padding:52px 52px 44px;position:relative;overflow:hidden}
+  .hero-panel::after{content:"";position:absolute;right:-120px;top:-120px;width:320px;height:320px;
+    border-radius:50%;border:54px solid rgba(255,255,255,.16);pointer-events:none}
+  .hero-panel>*{position:relative;z-index:1}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.38);border-radius:999px;padding:7px 15px;font-size:13.5px;font-weight:700;letter-spacing:.01em}
+  .pill i{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#ffd166,#f97316);flex:none}
+  h1{font-size:clamp(38px,5.8vw,64px);line-height:1.16;letter-spacing:-.038em;margin:22px 0 8px;font-weight:880;max-width:15ch;text-wrap:balance}
+  h1 .accent{color:#ffd166;background:linear-gradient(92deg,#ffe9a8,#ffd166);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  h1 .accent2{color:#2a1400;background-image:linear-gradient(92deg,#ffd166,#ffb020);
+    background-size:100% 80%;background-position:0 92%;background-repeat:no-repeat;
+    padding:0 .14em;border-radius:.14em;
+    -webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .h1-zh{font-size:clamp(22px,4vw,34px);font-weight:800;letter-spacing:.03em;margin:0 0 18px;line-height:1.45}
+  .h1-zh .accent{color:#ffd166}
+  .h1-zh .accent2{color:#2a1400;background-image:linear-gradient(92deg,#ffd166,#ffb020);
+    background-size:100% 80%;background-position:0 92%;background-repeat:no-repeat;
+    padding:0 .14em;border-radius:.14em;
+    -webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .what{font-size:19.5px;font-weight:650;line-height:1.5;letter-spacing:-.01em;margin:0 0 28px;max-width:52ch}
+  .what strong{color:#ffe08a;font-weight:850}
+  .what .zh{display:block;font-size:16px;font-weight:600;color:var(--on-navy-muted);margin-top:5px}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-note{margin:16px 0 0;font-size:14px;font-weight:600;color:var(--on-navy-muted)}
+  @media (max-width:640px){.hero-panel{padding:32px 22px 28px}.hero-ctas .btn{flex:1 1 100%}}
+
+  /* User journey map */
+  .journey{margin-top:22px;background:var(--surface);border:1px solid var(--line);
+    border-radius:28px;padding:28px 28px 30px;box-shadow:var(--shadow)}
+  .journey h2{font-size:24px;text-align:center}
+  .journey h2 .zh{color:var(--amber-dark);font-size:18px}
+  .journey ol{list-style:none;margin:22px 0 24px;padding:0;
+    display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .journey li{position:relative;text-align:center;padding:0 6px}
+  .journey li:not(:last-child)::after{content:"→";position:absolute;top:22px;right:-13px;
+    font-size:20px;font-weight:900;color:#ea580c;z-index:1}
+  .journey .icon{width:60px;height:60px;margin:0 auto 11px;border-radius:50%;
+    background:var(--step1-bg);color:var(--step1);display:grid;place-items:center;position:relative}
+  .journey .icon svg{width:27px;height:27px}
+  .journey .icon i{position:absolute;top:-5px;right:-5px;width:22px;height:22px;border-radius:50%;
+    background:var(--step1-badge);color:#fff;font-style:normal;font-size:12.5px;font-weight:850;
+    display:grid;place-items:center;line-height:1;border:2px solid var(--surface)}
+  .journey li:nth-child(2) .icon{background:var(--step2-bg);color:var(--step2)}
+  .journey li:nth-child(2) .icon i{background:var(--step2-badge)}
+  .journey li:nth-child(3) .icon{background:var(--step3-bg);color:var(--step3)}
+  .journey li:nth-child(3) .icon i{background:var(--step3-badge)}
+  .journey li:nth-child(4) .icon{background:var(--step4-bg);color:var(--step4)}
+  .journey li:nth-child(4) .icon i{background:var(--step4-badge)}
+  .journey li:nth-child(5) .icon{background:var(--step5-bg);color:var(--step5)}
+  .journey li:nth-child(5) .icon i{background:var(--step5-badge)}
+  .journey b{display:block;font-size:16px;font-weight:800;letter-spacing:-.015em;line-height:1.3}
+  .journey .zh{display:block;color:var(--muted);font-size:13.5px;font-weight:600;margin-top:3px;line-height:1.35}
+  .journey-cta{text-align:center}
+  .journey-cta .btn{min-width:min(320px,100%);font-size:17px}
+  @media (max-width:760px){
+    .journey{padding:22px 18px 24px}
+    .journey ol{grid-template-columns:repeat(2,1fr);gap:20px 8px}
+    .journey li:not(:last-child)::after{display:none}
+    .journey li:last-child{grid-column:1 / -1}
+  }
+
+  /* Page 2 — GitHub CV steps */
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:760px}
+  .steps li{background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:17px 20px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 8px 22px rgba(194,65,12,.08)}
+  .steps .n{flex:none;width:32px;height:32px;border-radius:11px;background:var(--step1-badge);color:#fff;
+    display:grid;place-items:center;font-weight:850}
+  .steps li:nth-child(2) .n{background:var(--step2-badge)}
+  .steps li:nth-child(3) .n{background:var(--step3-badge)}
+  .steps li:nth-child(4) .n{background:var(--step4-badge)}
+  .steps li:nth-child(5) .n{background:var(--step5-badge)}
+  .steps strong{font-weight:800;letter-spacing:-.01em}
+  .steps .body{flex:1;min-width:0}
+  .steps .zh{display:block;color:var(--muted);font-size:14.5px}
+  .steps code{background:var(--teal-soft);color:var(--teal-dark);border-radius:6px;padding:1px 6px;font-weight:600}
+  pre.code{background:linear-gradient(120deg,#0b2447,#3b1d0a);color:var(--code-ink);border-radius:14px;
+    padding:16px 18px;margin:12px 0 4px;overflow-x:auto;font-family:var(--mono);
+    font-size:14.5px;line-height:1.65}
+  pre.code .tag{color:#5ff2d0}
+  pre.code .txt{color:#ffd166}
+  .live-note{margin:18px 0 0;color:var(--muted);font-size:15px;max-width:760px}
+  .live-note code{background:var(--amber-soft);color:var(--amber-dark);border-radius:6px;padding:1px 6px;font-weight:700}
+
+  /* Page 3 — Join / Register to Try */
+  .form-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;
+    padding:26px;box-shadow:var(--shadow);max-width:680px}
+  @media (max-width:560px){.form-card{padding:20px}}
+  .path-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--surface-2);
+    padding:6px;border-radius:24px;margin-bottom:22px}
+  .path-tab{min-height:52px;border:0;border-radius:18px;background:transparent;cursor:pointer;
+    font-family:var(--font);font-weight:800;letter-spacing:-.01em;font-size:15.5px;line-height:1.3;color:var(--muted);padding:8px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .path-tab .zh{font-size:13px;font-weight:600;opacity:.85}
+  .path-tab[aria-pressed="true"]{background:linear-gradient(92deg,#b45309,#ea580c 60%,#d97706);color:#fff;box-shadow:0 8px 20px rgba(234,88,12,.32)}
+  .field{margin-bottom:16px}
+  label{display:block;font-weight:750;letter-spacing:-.01em;font-size:15px;margin-bottom:6px}
+  label .zh{color:var(--muted);font-size:13.5px}
+  label .req{color:var(--coral);font-weight:850}
+  input,textarea{width:100%;min-height:48px;padding:11px 14px;border-radius:12px;
+    border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+  textarea{min-height:84px;resize:vertical}
+  input:focus,textarea:focus{outline:3px solid rgba(234,88,12,.45);outline-offset:1px;border-color:#ea580c}
+  .form-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+  .form-status{display:none;margin-top:16px;border-radius:14px;padding:14px 16px;font-size:15.5px;background:var(--teal-soft)}
+  .form-status.show{display:block}
+  .form-status.error{background:var(--amber-soft)}
+  .privacy{font-size:13.5px;color:var(--muted);margin:14px 0 0}
+  .contact-line{margin:20px 0 0;color:var(--muted);font-size:15px}
+  .contact-line a{font-weight:700}
+
+
+  /* Member gating: pages 2-3 locked until registered / sign-in approved */
+  nav button .nav-main{display:inline-flex;align-items:center;gap:6px}
+  .lock-icon{width:14px;height:14px;flex:none;color:#b45309}
+  @media (prefers-color-scheme:dark){.lock-icon{color:#ffb63e}}
+  body.member .lock-icon{display:none}
+  nav button.locked{opacity:.78}
+  .lock-notice{margin:0 0 18px;background:var(--amber-soft);border:1.5px solid #d97706;
+    border-radius:16px;padding:14px 18px;font-weight:700;font-size:15.5px}
+  .lock-notice .zh{display:block;font-weight:600;color:var(--muted);font-size:14px}
+  .member-bar{display:none;align-items:center;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px;
+    background:var(--teal-soft);border:1.5px solid var(--teal);border-radius:16px;padding:14px 18px}
+  body.member .member-bar{display:flex}
+  .member-bar b{font-size:16.5px}
+  .member-bar .zh{color:var(--muted);font-size:14px}
+  .member-bar .spacer{flex:1}
+  .btn-small{min-height:46px;padding:8px 20px;font-size:15px}
+  body.member .guest-only{display:none!important}
+  .hero-member-ctas{display:none;flex-wrap:wrap;gap:12px}
+  body.member .hero-member-ctas{display:flex}
+  #footer-discuss{display:none}
+  body.member #footer-discuss{display:inline}
+
+  /* Page 1 sign-up + sign-in */
+  .signup{margin-top:22px}
+  .signup h2{font-size:clamp(26px,3.6vw,34px)}
+  .signup-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);
+    gap:18px;align-items:start}
+  .signup-grid .form-card{max-width:none}
+  @media (max-width:860px){.signup-grid{grid-template-columns:1fr}}
+  .signin-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;
+    padding:26px;box-shadow:var(--shadow)}
+  @media (max-width:560px){.signin-card{padding:20px}}
+  .signin-card h3{margin:0 0 4px;font-size:21px;font-weight:850;letter-spacing:-.02em}
+  .signin-card .zh-sub{color:var(--muted);font-size:14.5px;margin:0 0 18px}
+  .signin-card .btn{width:100%}
+  .signin-status{display:none;margin-top:14px;border-radius:14px;padding:12px 14px;
+    font-size:15px;background:var(--amber-soft)}
+  .signin-status.show{display:block}
+  .signin-status.error{background:var(--amber-soft)}
+  .flow-note{font-size:13px;color:var(--muted);margin:16px 0 0;max-width:70ch}
+
+  /* Page 3 — member area */
+  .member-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:900px}
+  @media (max-width:760px){.member-cards{grid-template-columns:1fr}}
+  .member-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:22px;box-shadow:0 8px 22px rgba(194,65,12,.08)}
+  .member-card h3{margin:0 0 4px;font-size:19px;font-weight:850;letter-spacing:-.02em}
+  .member-card p{margin:0 0 16px;color:var(--muted);font-size:15px}
+  .member-card .btn{width:100%}
+  .member-id-line{color:var(--muted);font-size:15px;margin:22px 0 0}
+  .member-id-line b{color:var(--ink)}
+
+  footer{border-top:1px solid var(--line);margin-top:36px;padding:20px 0 30px;
+    color:var(--muted);font-size:13.5px}
+  .footer-in{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<!-- Logo: bold "T" as an upward stepped path, golden orange gradient, navy path and arrowhead. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="logo-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFB020"/><stop offset=".55" stop-color="#F97316"/>
+      <stop offset="1" stop-color="#C2410C"/>
+    </linearGradient>
+    <linearGradient id="logo-arrow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0A2540"/><stop offset="1" stop-color="#14365A"/>
+    </linearGradient>
+    <symbol id="techup-logo" viewBox="0 0 56 56">
+      <rect x="1" y="1" width="54" height="54" rx="14" fill="url(#logo-bg)"/>
+      <path d="M11 16 H38" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round"/>
+      <path d="M38 8 L48 16 L38 24 Z" fill="url(#logo-arrow)"/>
+      <path d="M13 46 H20.5 V39 H28 V20" fill="none" stroke="#0A2540" stroke-width="7"
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="13" cy="46" r="3.4" fill="#FFFFFF"/>
+    </symbol>
+    <symbol id="lock-icon" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+        <rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/>
+        <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>
+      </g>
+    </symbol>
+    <symbol id="mail-icon" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5.5" width="18" height="13" rx="2.5"/>
+        <path d="m4 7 8 6 8-6"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="#home" data-page-link="home" aria-label="TechupHR.asia home 主頁">
+      <svg class="brand-logo" role="img" aria-label="TechupHR.asia logo"><use href="#techup-logo"/></svg>
+      <span class="brand-text">
+        <span class="brand-name">Techup<em>HR</em>.asia</span><br>
+        <span class="brand-sub">Subsidiary of Aimpro Enterprise Ltd / Aimpro Enterprise Ltd 旗下</span>
+      </span>
+    </a>
+    <nav aria-label="Pages 頁面">
+      <button type="button" data-page-link="home" aria-current="page">1 · Home<span class="zh" lang="zh-Hant">主頁</span></button>
+      <button type="button" class="locked" data-page-link="github" data-sub="GitHub 履歷" aria-disabled="true"><span class="nav-main">2 · GitHub CV<svg class="lock-icon" aria-hidden="true"><use href="#lock-icon"/></svg></span><span class="zh nav-sub" lang="zh-Hant">Members only — HR Firms &amp; Individuals / 會員專區 — HR 公司及個人</span></button>
+      <button type="button" class="locked" data-page-link="join" data-sub="會員專區" aria-disabled="true"><span class="nav-main">3 · Member<svg class="lock-icon" aria-hidden="true"><use href="#lock-icon"/></svg></span><span class="zh nav-sub" lang="zh-Hant">Members only — HR Firms &amp; Individuals / 會員專區 — HR 公司及個人</span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ PAGE 1 · HOME — what TechupHR is ============ -->
+  <section class="page" id="page-home" tabindex="-1" aria-label="Home 主頁">
+    <div class="lock-notice" id="lock-notice" role="status" aria-live="polite" hidden></div>
+    <div class="member-bar" id="member-bar">
+      <span><b>✓ Welcome, <span class="member-type">Member</span></b> — pages 2–3 unlocked
+        <span class="zh" lang="zh-Hant">歡迎，<span class="member-type-zh">會員</span>——第 2–3 頁已解鎖</span></span>
+      <span class="spacer"></span>
+      <a class="btn btn-primary btn-small" href="#github" data-page-link="github">GitHub CV<span class="zh" lang="zh-Hant">GitHub 履歷</span></a>
+      <button type="button" class="btn btn-ghost btn-small sign-out-btn">Sign out<span class="zh" lang="zh-Hant">登出</span></button>
+    </div>
+    <div class="hero-panel">
+      <span class="pill"><i></i> TechupHR.asia · Subsidiary of Aimpro Enterprise Ltd</span>
+      <h1>Career Path <span class="accent">Evolving</span> — Get <span class="accent2">Bigger and Stronger</span> Here.</h1>
+      <p class="h1-zh" lang="zh-Hant">職涯<span class="accent">進化</span> — 在這裡變得<span class="accent2">更強大</span></p>
+      <p class="what"><strong>TechupHR</strong> is an AI-era HR matching + CV coaching community for applicants and HR companies.
+        <span class="zh" lang="zh-Hant">TechupHR 是 AI 時代的 HR 配對＋履歷指導社群，服務求職者與企業 HR。</span></p>
+      <div class="hero-ctas guest-only">
+        <button type="button" class="btn btn-primary" data-scroll="signup">
+          <span class="btn-main"><svg aria-hidden="true"><use href="#mail-icon"/></svg>Sign up · Connect with Gmail</span>
+          <span class="zh" lang="zh-Hant">註冊 · 用 Gmail 連接</span></button>
+        <button type="button" class="btn btn-on-navy" data-scroll="signin">
+          <span class="btn-main"><svg aria-hidden="true"><use href="#mail-icon"/></svg>Sign in · Connect with Gmail</span>
+          <span class="zh" lang="zh-Hant">登入 · 用 Gmail 連接</span></button>
+      </div>
+      <div class="hero-member-ctas">
+        <a class="btn btn-primary" href="#github" data-page-link="github">Start GitHub CV<span class="zh" lang="zh-Hant">開始 GitHub 履歷</span></a>
+        <button type="button" class="btn btn-on-navy sign-out-btn">Sign out<span class="zh" lang="zh-Hant">登出</span></button>
+      </div>
+      <p class="hero-note guest-only">Pages 2–3 · Members only — HR Firms &amp; Individuals<br>
+        <span lang="zh-Hant">第 2–3 頁 · 會員專區 — HR 公司及個人——註冊或登入後解鎖</span></p>
+      <p class="hero-note" id="hero-member-note" hidden>Welcome, member — pages 2–3 unlocked<br>
+        <span lang="zh-Hant">歡迎，會員——第 2–3 頁已解鎖</span></p>
+    </div>
+
+    <!-- User journey map -->
+    <div class="journey">
+      <h2>Your journey <span class="zh" lang="zh-Hant">你的旅程</span></h2>
+      <ol>
+        <li>
+          <span class="icon"><i>1</i>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+          </span>
+          <b>Sign up with Gmail</b><span class="zh" lang="zh-Hant">用 Gmail 註冊</span>
+        </li>
+        <li>
+          <span class="icon"><i>2</i>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c1.2-3.2 3.7-4.8 6.5-4.8 1.7 0 3.2.6 4.4 1.7"/><path d="M18.5 14.5v6M15.5 17.5h6"/></svg>
+          </span>
+          <b>Open GitHub account</b><span class="zh" lang="zh-Hant">開 GitHub 帳戶</span>
+        </li>
+        <li>
+          <span class="icon"><i>3</i>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 3.5 12 8 18M16 6l4.5 6L16 18M13.5 4l-3 16"/></svg>
+          </span>
+          <b>Code your CV</b><span class="zh" lang="zh-Hant">寫程式展示 CV</span>
+        </li>
+        <li>
+          <span class="icon"><i>4</i>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="3.2"/><circle cx="16.5" cy="9" r="3.2"/><path d="M2.5 20c.9-3 2.9-4.5 5.5-4.5s4.6 1.5 5.5 4.5M13.8 15.9c.8-.3 1.7-.4 2.7-.4 2.6 0 4.6 1.5 5.5 4.5"/></svg>
+          </span>
+          <b>Match</b><span class="zh" lang="zh-Hant">配對</span>
+        </li>
+        <li>
+          <span class="icon"><i>5</i>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 19.5 9 13l3.5 3L19 8.5"/><path d="M14.5 8H19v4.5"/></svg>
+          </span>
+          <b>Grow</b><span class="zh" lang="zh-Hant">成長</span>
+        </li>
+      </ol>
+      <div class="journey-cta">
+        <button type="button" class="btn btn-primary guest-only" data-scroll="signup">Register to Try<span class="zh" lang="zh-Hant">立即註冊試用</span></button>
+        <a class="btn btn-primary" id="journey-member-cta" href="#github" data-page-link="github" hidden>Start GitHub CV<span class="zh" lang="zh-Hant">開始 GitHub 履歷</span></a>
+      </div>
+    </div>
+
+    <!-- Sign up + sign in (page 1) — unlocks pages 2-3 -->
+    <div class="signup guest-only" id="signup">
+      <h2>Register to Try</h2>
+      <p class="h2-zh" lang="zh-Hant">註冊試用 · 解鎖會員專區</p>
+      <p class="lede">Choose member type: HR Firm or Individual. 1 minute.
+        <span class="zh" lang="zh-Hant">選擇會員類型：HR 公司或個人。一分鐘完成。</span></p>
+      <div class="signup-grid">
+    <form class="form-card" id="reg-form" novalidate>
+      <div class="path-tabs" role="group" aria-label="Member type 會員類型">
+        <button type="button" class="path-tab" id="tab-hr" aria-pressed="true">HR Firm<span class="zh" lang="zh-Hant">HR 公司</span></button>
+        <button type="button" class="path-tab" id="tab-applicant" aria-pressed="false">Individual<span class="zh" lang="zh-Hant">個人</span></button>
+      </div>
+
+      <div id="fields-hr">
+        <div class="field">
+          <label for="hr-company">Company <span class="zh" lang="zh-Hant">公司名稱</span> <span class="req">*</span></label>
+          <input id="hr-company" type="text" autocomplete="organization" placeholder="ABC Trading Ltd">
+        </div>
+        <div class="field">
+          <label for="hr-name">Your name <span class="zh" lang="zh-Hant">你的姓名</span> <span class="req">*</span></label>
+          <input id="hr-name" type="text" autocomplete="name" placeholder="Contact person 聯絡人">
+        </div>
+        <div class="field">
+          <label for="hr-email">Work email / Gmail <span class="zh" lang="zh-Hant">工作電郵／Gmail</span> <span class="req">*</span></label>
+          <input id="hr-email" type="email" autocomplete="email" placeholder="you@company.com">
+        </div>
+        <div class="field">
+          <label for="hr-needs">Roles you are hiring for <span class="zh" lang="zh-Hant">正在招聘的職位</span></label>
+          <textarea id="hr-needs" placeholder="e.g. Business development manager 例如：業務發展經理"></textarea>
+        </div>
+      </div>
+
+      <div id="fields-applicant" hidden>
+        <div class="field">
+          <label for="ap-name">Full name <span class="zh" lang="zh-Hant">全名</span> <span class="req">*</span></label>
+          <input id="ap-name" type="text" autocomplete="name" placeholder="Your name 你的姓名">
+        </div>
+        <div class="field">
+          <label for="ap-email">Gmail <span class="zh" lang="zh-Hant">Gmail 電郵</span> <span class="req">*</span></label>
+          <input id="ap-email" type="email" autocomplete="email" placeholder="you@gmail.com">
+        </div>
+        <div class="field">
+          <label for="ap-role">Target role <span class="zh" lang="zh-Hant">目標職位</span> <span class="req">*</span></label>
+          <input id="ap-role" type="text" placeholder="e.g. Marketing 例如：市場推廣">
+        </div>
+        <div class="field">
+          <label for="ap-github">GitHub username <span class="zh" lang="zh-Hant">GitHub 用戶名（如有）</span></label>
+          <input id="ap-github" type="text" autocomplete="username" placeholder="yourname">
+        </div>
+        <div class="field">
+          <label for="ap-message">Skills &amp; what you want to learn <span class="zh" lang="zh-Hant">技能及想學的內容</span></label>
+          <textarea id="ap-message" placeholder="Briefly… 簡述…"></textarea>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Register · Send by email<span class="zh" lang="zh-Hant">註冊 · 以電郵發送</span></button>
+        <button type="button" class="btn btn-ghost" id="copy-btn">Copy details<span class="zh" lang="zh-Hant">複製資料</span></button>
+      </div>
+      <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+      <p class="privacy">Register to unlock pages 2–3. Sent only when you press send in your email app.<br>
+        <span lang="zh-Hant">註冊後解鎖第 2–3 頁。只會在你按「發送」後傳送。</span></p>
+    </form>
+        <form class="signin-card" id="signin-form" novalidate>
+          <h3>Already registered?</h3>
+          <p class="zh-sub" lang="zh-Hant">已登記？用 Gmail 登入</p>
+          <div class="path-tabs" role="group" aria-label="Member type 會員類型">
+            <button type="button" class="path-tab" id="signin-type-hr" aria-pressed="true">HR Firm<span class="zh" lang="zh-Hant">HR 公司</span></button>
+            <button type="button" class="path-tab" id="signin-type-individual" aria-pressed="false">Individual<span class="zh" lang="zh-Hant">個人</span></button>
+          </div>
+          <div class="field">
+            <label for="signin-email">Gmail <span class="zh" lang="zh-Hant">Gmail 電郵</span> <span class="req">*</span></label>
+            <input id="signin-email" type="email" autocomplete="email" placeholder="you@gmail.com">
+          </div>
+          <button type="submit" class="btn btn-primary" id="signin-btn">
+            <span class="btn-main"><svg aria-hidden="true"><use href="#mail-icon"/></svg>Sign in · Connect with Gmail</span>
+            <span class="zh" lang="zh-Hant">登入 · 用 Gmail 連接</span></button>
+          <div class="signin-status" id="signin-status" role="status" aria-live="polite"></div>
+          <p class="privacy">Approved members unlock pages 2–3.<br>
+            <span lang="zh-Hant">獲批會員可解鎖第 2–3 頁。</span></p>
+        </form>
+      </div>
+      <p class="flow-note">This shows the member-access flow. Real account approval is handled by the TechupHR admin.<br>
+        <span lang="zh-Hant">此為會員存取流程示範，正式帳戶審批由 TechupHR 管理員處理。</span></p>
+      <p class="contact-line">Questions? <a href="mailto:jobbiecsp@gmail.com?subject=TechupHR.asia%20enquiry">jobbiecsp@gmail.com</a>
+        <span lang="zh-Hant">有問題？電郵我們。</span></p>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 2 · GITHUB CV — we teach you ============ -->
+  <section class="page" id="page-github" tabindex="-1" aria-label="GitHub CV GitHub 履歷" hidden>
+    <h2>Your CV on GitHub</h2>
+    <p class="h2-zh" lang="zh-Hant">在 GitHub 展示你的 CV</p>
+    <p class="lede">5 easy steps. We teach you — no tech background needed.
+      <span class="zh" lang="zh-Hant">5 個簡單步驟，我們教你——無需技術背景。</span></p>
+
+    <ol class="steps">
+      <li><span class="n">1</span><span class="body"><strong>Open a GitHub account</strong> — use your Gmail.
+        <span class="zh" lang="zh-Hant"><strong>開 GitHub 帳戶</strong>——用你的 Gmail。</span></span></li>
+      <li><span class="n">2</span><span class="body"><strong>Connect with TechupHR</strong> — follow <a href="https://github.com/techupHR" target="_blank" rel="noopener">github.com/techupHR</a>.
+        <span class="zh" lang="zh-Hant"><strong>連接 TechupHR</strong>——追蹤我們，接收學習與機會消息。</span></span></li>
+      <li><span class="n">3</span><span class="body"><strong>Create a repository</strong> — name it <code>yourname.github.io</code>.
+        <span class="zh" lang="zh-Hant"><strong>建立儲存庫</strong>——命名為 <code>yourname.github.io</code>。</span></span></li>
+      <li><span class="n">4</span><span class="body"><strong>Write simple code</strong> — copy this, change your name:
+        <span class="zh" lang="zh-Hant"><strong>寫簡單程式</strong>——複製以下，改成你的資料：</span>
+        <pre class="code"><span class="tag">&lt;h1&gt;</span><span class="txt">Your Name 你的名字</span><span class="tag">&lt;/h1&gt;</span>
+<span class="tag">&lt;p&gt;</span><span class="txt">Marketing · Hong Kong 市場推廣 · 香港</span><span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;p&gt;</span><span class="txt">Skills: Sales, BD, AI tools</span><span class="tag">&lt;/p&gt;</span></pre></span></li>
+      <li><span class="n">5</span><span class="body"><strong>Publish your CV page</strong> — Settings → Pages → Save. Done!
+        <span class="zh" lang="zh-Hant"><strong>發佈 CV 網頁</strong>——Settings → Pages → Save。完成！</span></span></li>
+    </ol>
+
+    <p class="live-note">Your CV is live at <code>yourname.github.io</code> — share it with HR companies.
+      <span lang="zh-Hant">你的 CV 在 <code>yourname.github.io</code> 上線——分享給企業 HR。</span></p>
+
+    <div class="page-ctas">
+      <a class="btn btn-primary" href="https://github.com/signup" target="_blank" rel="noopener">Open GitHub Account<span class="zh" lang="zh-Hant">開 GitHub 帳戶</span></a>
+      <a class="btn btn-ghost" href="https://github.com/techupHR/techupHR.github.io/discussions" target="_blank" rel="noopener">Discuss · Tech Projects<span class="zh" lang="zh-Hant">討論 · 科技項目</span></a>
+      <a class="btn btn-ghost" href="#join" data-page-link="join">3 · Member<span class="zh" lang="zh-Hant">會員專區</span></a>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 3 · MEMBER — unlocked after registration / approved sign-in ============ -->
+  <section class="page" id="page-join" tabindex="-1" aria-label="Member 會員專區" hidden>
+    <h2>Welcome, <span class="member-type">Member</span> ✓</h2>
+    <p class="h2-zh" lang="zh-Hant">歡迎，<span class="member-type-zh">會員</span></p>
+    <p class="lede">You’re in as <b class="member-type">Member</b> — pages 2–3 unlocked.
+      <span class="zh" lang="zh-Hant">你已進入——第 2–3 頁已解鎖。</span></p>
+
+    <div class="member-cards">
+      <div class="member-card">
+        <h3>GitHub CV</h3>
+        <p>Code your CV. <span lang="zh-Hant">寫程式展示 CV。</span></p>
+        <a class="btn btn-primary" href="#github" data-page-link="github">Start<span class="zh" lang="zh-Hant">開始</span></a>
+      </div>
+      <div class="member-card">
+        <h3>Discuss</h3>
+        <p>Tech projects. <span lang="zh-Hant">科技項目討論。</span></p>
+        <a class="btn btn-ghost" href="https://github.com/techupHR/techupHR.github.io/discussions" target="_blank" rel="noopener">Open Discussion<span class="zh" lang="zh-Hant">開啟討論</span></a>
+      </div>
+      <div class="member-card">
+        <h3>Contact</h3>
+        <p>Match + coaching. <span lang="zh-Hant">配對＋指導。</span></p>
+        <a class="btn btn-ghost" href="mailto:jobbiecsp@gmail.com?subject=TechupHR.asia%20member">Email us<span class="zh" lang="zh-Hant">電郵我們</span></a>
+      </div>
+    </div>
+
+    <p class="member-id-line">Signed in as <b id="member-id">member</b>
+      <span lang="zh-Hant">登入帳戶</span></p>
+    <div class="page-ctas">
+      <button type="button" class="btn btn-ghost sign-out-btn">Sign out · Lock pages<span class="zh" lang="zh-Hant">登出 · 鎖定頁面</span></button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span>© 2026 TechupHR.asia · Subsidiary of Aimpro Enterprise Ltd</span>
+    <a id="footer-discuss" href="https://github.com/techupHR/techupHR.github.io/discussions" target="_blank" rel="noopener">Discuss / <span lang="zh-Hant">討論</span></a>
+    <span lang="zh-Hant">Aimpro Enterprise Ltd 旗下 · 職涯進化 — 在這裡變得更強大</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var CONTACT_EMAIL = "jobbiecsp@gmail.com";
+  var PAGES = ["home","github","join"];
+  var currentPath = "hr";
+  var isMember = false; /* in-memory only: refresh re-locks pages 2-3 */
+  var currentPage = "home";
+
+  var lockNotice = document.getElementById("lock-notice");
+
+  function showLockNotice(en, zh){
+    lockNotice.innerHTML = "";
+    lockNotice.appendChild(document.createTextNode(en));
+    var span = document.createElement("span");
+    span.className = "zh"; span.setAttribute("lang","zh-Hant"); span.textContent = zh;
+    lockNotice.appendChild(span);
+    lockNotice.hidden = false;
+  }
+  function hideLockNotice(){ lockNotice.hidden = true; lockNotice.innerHTML = ""; }
+  function lockedNotice(){
+    showLockNotice("Members only — HR Firms & Individuals. Register or sign in below to unlock pages 2–3.",
+                   "會員專區 — HR 公司及個人。請先在下方註冊或登入，解鎖第 2–3 頁。");
+  }
+  function scrollToId(id){
+    var el = document.getElementById(id);
+    if (!el) return;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
+  }
+
+  /* --- Member gating UI --- */
+  function updateMemberUI(label){
+    document.body.classList.toggle("member", isMember);
+    document.querySelectorAll("nav button[data-page-link]").forEach(function(b){
+      var page = b.getAttribute("data-page-link");
+      if (page === "home") return;
+      var sub = b.querySelector(".nav-sub");
+      if (isMember){
+        b.classList.remove("locked"); b.removeAttribute("aria-disabled");
+        if (sub) sub.textContent = b.getAttribute("data-sub");
+      } else {
+        b.classList.add("locked"); b.setAttribute("aria-disabled","true");
+        if (sub) sub.textContent = "Members only — HR Firms & Individuals / 會員專區 — HR 公司及個人";
+      }
+    });
+    document.getElementById("hero-member-note").hidden = !isMember;
+    document.getElementById("journey-member-cta").hidden = !isMember;
+    if (label) document.getElementById("member-id").textContent = label;
+  }
+  var memberType = "Member", memberTypeZh = "會員";
+  function setMemberType(type){
+    if (type === "hr"){ memberType = "HR Firm"; memberTypeZh = "HR 公司"; }
+    else if (type === "individual"){ memberType = "Individual"; memberTypeZh = "個人"; }
+    document.querySelectorAll(".member-type").forEach(function(el){ el.textContent = memberType; });
+    document.querySelectorAll(".member-type-zh").forEach(function(el){ el.textContent = memberTypeZh; });
+  }
+  function unlock(label, type){
+    isMember = true;
+    setMemberType(type);
+    hideLockNotice();
+    updateMemberUI(label);
+    goPage("join"); /* welcome / member page */
+  }
+  function signOut(){
+    isMember = false;
+    updateMemberUI(null);
+    goPage("home");
+    showLockNotice("Signed out — pages 2–3 locked again.",
+                   "已登出——第 2–3 頁再次鎖定。");
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll(".sign-out-btn").forEach(function(b){
+    b.addEventListener("click", signOut);
+  });
+
+  /* --- 3-page navigation (pages 2-3 gated) --- */
+  function showPage(page, focus){
+    if (PAGES.indexOf(page) === -1) page = "home";
+    if (!isMember && page !== "home"){
+      page = "home";
+      lockedNotice();
+      try { history.replaceState(null, "", "#home"); } catch (e) {}
+    }
+    currentPage = page;
+    PAGES.forEach(function(p){
+      document.getElementById("page-" + p).hidden = (p !== page);
+    });
+    document.querySelectorAll("nav button[data-page-link]").forEach(function(b){
+      if (b.getAttribute("data-page-link") === page) b.setAttribute("aria-current","page");
+      else b.removeAttribute("aria-current");
+    });
+    if (focus){
+      window.scrollTo(0,0);
+      document.getElementById("page-" + page).focus({preventScroll:true});
+    }
+  }
+  function goPage(page){
+    if (location.hash === "#" + page) showPage(page, true);
+    else location.hash = page; /* hashchange shows the page */
+  }
+  function pageFromHash(){
+    var h = (location.hash || "").replace("#","");
+    if (h === "register" || h === "paths") return "join";
+    if (h === "learn" || h === "how") return "github";
+    return PAGES.indexOf(h) > -1 ? h : "home";
+  }
+  document.querySelectorAll("[data-page-link]").forEach(function(el){
+    el.addEventListener("click", function(e){
+      var page = el.getAttribute("data-page-link");
+      if (!isMember && page !== "home"){
+        e.preventDefault();
+        showPage("home", false);
+        lockedNotice();
+        scrollToId("signup");
+        return;
+      }
+      if (el.tagName === "BUTTON") e.preventDefault();
+      goPage(page);
+    });
+  });
+  window.addEventListener("hashchange", function(){ showPage(pageFromHash(), true); });
+
+  /* Page-1 sign up / sign in scroll buttons */
+  document.querySelectorAll("[data-scroll]").forEach(function(el){
+    el.addEventListener("click", function(){
+      var target = el.getAttribute("data-scroll");
+      showPage("home", false);
+      scrollToId(target === "signin" ? "signin-form" : "signup");
+      var input = document.getElementById(target === "signin" ? "signin-email" : "hr-company");
+      if (input) setTimeout(function(){ input.focus({preventScroll:true}); }, 450);
+    });
+  });
+
+  updateMemberUI(null);
+  showPage(pageFromHash(), false);
+
+  /* --- Registration form tabs --- */
+  var tabHr = document.getElementById("tab-hr");
+  var tabApplicant = document.getElementById("tab-applicant");
+  var fieldsHr = document.getElementById("fields-hr");
+  var fieldsApplicant = document.getElementById("fields-applicant");
+  var status = document.getElementById("form-status");
+  var form = document.getElementById("reg-form");
+
+  function setPath(path){
+    currentPath = path;
+    var isHr = path === "hr";
+    tabHr.setAttribute("aria-pressed", isHr ? "true" : "false");
+    tabApplicant.setAttribute("aria-pressed", isHr ? "false" : "true");
+    fieldsHr.hidden = !isHr;
+    fieldsApplicant.hidden = isHr;
+    hideStatus();
+  }
+  tabHr.addEventListener("click", function(){ setPath("hr"); });
+  tabApplicant.addEventListener("click", function(){ setPath("applicant"); });
+
+  function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+  function showStatus(msg, isError){
+    status.textContent = msg;
+    status.className = "form-status show" + (isError ? " error" : "");
+  }
+  function hideStatus(){ status.textContent = ""; status.className = "form-status"; }
+  function isEmail(s){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); }
+
+  function collect(){
+    if (currentPath === "hr"){
+      var company = val("hr-company"), name = val("hr-name"), email = val("hr-email");
+      if (!company || !name || !email)
+        return { error: "Please fill in company, your name, and work email. 請填寫公司名稱、姓名及工作電郵。" };
+      if (!isEmail(email))
+        return { error: "That work email doesn’t look complete. 工作電郵似乎不完整，請檢查。" };
+      var lines = ["TechupHR.asia registration — HR Firm / 登記 — HR 公司", "",
+        "Company 公司: " + company,
+        "Contact 聯絡人: " + name,
+        "Work email 工作電郵: " + email];
+      if (val("hr-needs")) lines.push("", "Hiring needs 招聘需要:", val("hr-needs"));
+      return { subject: "TechupHR.asia registration — HR Firm: " + company,
+               body: lines.join("\n"), label: email, type: "hr" };
+    }
+    var fullName = val("ap-name"), apEmail = val("ap-email"), role = val("ap-role");
+    if (!fullName || !apEmail || !role)
+      return { error: "Please fill in your name, Gmail, and target role. 請填寫全名、Gmail 及目標職位。" };
+    if (!isEmail(apEmail))
+      return { error: "That email doesn’t look complete. 電郵似乎不完整，請檢查。" };
+    var apLines = ["TechupHR.asia registration — Individual / 登記 — 個人", "",
+      "Name 全名: " + fullName,
+      "Gmail: " + apEmail,
+      "Target role 目標職位: " + role];
+    if (val("ap-github")) apLines.push("GitHub: https://github.com/" + val("ap-github").replace(/^@/, ""));
+    if (val("ap-message")) apLines.push("", "Skills & learning goals 技能及學習目標:", val("ap-message"));
+    return { subject: "TechupHR.asia registration — Individual: " + fullName,
+             body: apLines.join("\n"), label: apEmail, type: "individual" };
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var data = collect();
+    if (data.error){ showStatus(data.error, true); return; }
+    var link = document.createElement("a");
+    link.href = "mailto:" + CONTACT_EMAIL +
+      "?subject=" + encodeURIComponent(data.subject) +
+      "&body=" + encodeURIComponent(data.body);
+    document.body.appendChild(link); link.click(); document.body.removeChild(link);
+    showStatus("Registered ✓ Press send in your email app. Pages 2–3 unlocked. 已註冊，請在電郵程式按「發送」。第 2–3 頁已解鎖。", false);
+    unlock(data.label, data.type); /* registration submitted -> member access */
+  });
+
+  document.getElementById("copy-btn").addEventListener("click", function(){
+    var data = collect();
+    if (data.error){ showStatus(data.error, true); return; }
+    var text = data.subject + "\n\n" + data.body;
+    function done(){ showStatus("Copied — paste into an email to " + CONTACT_EMAIL +
+      ". 已複製，請貼上電郵發送至 " + CONTACT_EMAIL + "。", false); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (err){ showStatus("Copy didn’t work here — please email " + CONTACT_EMAIL +
+        ". 無法複製，請改以電郵聯絡。", true); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  });
+
+  /* --- Sign in · Connect with Gmail (demo approval) --- */
+  var signinForm = document.getElementById("signin-form");
+  var signinStatus = document.getElementById("signin-status");
+  var signinBtn = document.getElementById("signin-btn");
+  var signinType = "hr";
+  var signinTypeHr = document.getElementById("signin-type-hr");
+  var signinTypeInd = document.getElementById("signin-type-individual");
+  function setSigninType(type){
+    signinType = type;
+    signinTypeHr.setAttribute("aria-pressed", type === "hr" ? "true" : "false");
+    signinTypeInd.setAttribute("aria-pressed", type === "hr" ? "false" : "true");
+  }
+  signinTypeHr.addEventListener("click", function(){ setSigninType("hr"); });
+  signinTypeInd.addEventListener("click", function(){ setSigninType("individual"); });
+  signinForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = val("signin-email");
+    if (!isEmail(email)){
+      signinStatus.textContent = "Please enter your Gmail. 請輸入你的 Gmail。";
+      signinStatus.className = "signin-status show error";
+      return;
+    }
+    signinBtn.disabled = true;
+    signinStatus.textContent = "Connecting Gmail · checking approval… 連接 Gmail · 審批中…";
+    signinStatus.className = "signin-status show";
+    setTimeout(function(){
+      signinBtn.disabled = false;
+      signinStatus.textContent = "Approved ✓ 已獲批";
+      unlock(email, signinType);
+    }, 800);
+  });
+})();
+</script>
+</body>
+</html>
